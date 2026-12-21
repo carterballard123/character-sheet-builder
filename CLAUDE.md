@@ -31,7 +31,7 @@ features.
 | `frontend/` | React 19, Vite, React Router 7, Tailwind v4 (npm) | planned |
 | `data/srd/` | SRD 5.2.1 content pack (CC-BY-4.0) | planned |
 | `data/schema/` | Content pack schema | planned |
-| `docs/` | Project documentation | planned |
+| `docs/` | Project documentation | exists |
 | Docker Compose | Local PostgreSQL | planned |
 | GitHub Actions | CI | planned |
 | `.env.example` | Environment variable names (no values) | exists |
