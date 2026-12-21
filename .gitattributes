@@ -1,0 +1,23 @@
+# Line endings: Windows editors write CRLF, macOS/Linux write LF.
+# Storing everything as LF stops files from showing as "modified"
+# when the only change is line endings, and keeps diffs clean.
+
+# Text files: let Git detect text, store and check out with LF.
+* text=auto eol=lf
+
+# Windows scripts (e.g. mvnw.cmd) need CRLF to run correctly in cmd.exe.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binaries: never convert line endings or try to diff/merge them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.jar binary
