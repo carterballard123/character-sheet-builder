@@ -5,19 +5,19 @@ Guidance for Claude Code in this repository. Read it before every task.
 ## Project
 
 Character Sheet Builder is a character builder and sheet generator for fifth
-edition (2024 rules): create a character step by step, then view and print the
-finished sheet. This is the v2 rebuild of an earlier version, developed as a
-public portfolio repo, so code quality and clear history matter as much as
-features.
+edition (2024 rules): create a character step by step, then view the finished
+sheet and export it as a PDF. This is the v2 rebuild of an earlier version,
+developed as a public portfolio repo, so code quality and clear history matter
+as much as features.
 
 ## Two repos (most important rule)
 
 - **This repo is public.** It holds code, config, tests, docs, the SRD 5.2.1
   pack (CC-BY-4.0) and the pack schema.
 - **Book content lives ONLY in the private sibling repo**
-  `../character-sheet-builder-content`: anything from sourcebooks, such as the
-  2024 Player's Handbook. The app loads it at runtime via `CONTENT_REPO_PATH`
-  and `DATA_PACKS` (see `.env.example`).
+  `../character-sheet-builder-content`: anything from commercial sourcebooks.
+  The app loads it at runtime via `CONTENT_REPO_PATH` and `DATA_PACKS` (see
+  `.env.example`).
 - **Never copy book content into this repo**: not in code, tests, fixtures,
   comments, examples, docs or commit messages. Never read from or write to the
   private repo folder.
@@ -27,7 +27,7 @@ features.
 
 | Path | What | Status |
 | --- | --- | --- |
-| `backend/` | Spring Boot (Java, Maven), Spring Data JPA, Flyway, PostgreSQL | planned |
+| `backend/` | Spring Boot (Java, Maven), Spring Data JPA, Spring Security, Flyway, PostgreSQL | planned |
 | `frontend/` | React 19, Vite, React Router 7, Tailwind v4 (npm) | planned |
 | `data/srd/` | SRD 5.2.1 content pack (CC-BY-4.0) | planned |
 | `data/schema/` | Content pack schema | planned |
@@ -40,7 +40,8 @@ features.
 
 - **Git is done by the owner.** Never run git commands that change the repo:
   add, commit, push, stash, checkout, reset, merge, rebase, branch changes,
-  tags. Read-only `git status`, `diff`, `log` and `check-ignore` are fine.
+  tags. Read-only commands are fine, e.g. `git status`, `diff`, `log` and
+  `check-ignore`.
 - **Secrets:** never print, echo or copy values from `.env`. Never commit
   `.env`. Keep `.env.example` names-only and update it whenever you add a
   variable.
@@ -52,8 +53,12 @@ features.
   a temp folder and are never added to either file.
 - **Small steps:** each prompt is one commit of an issue. Don't touch files
   outside the stated scope.
+- **Explain as you go:** explain choices and new concepts while doing the
+  work, not only in the summary at the end.
 
-## How to finish every task
+## How to finish every task that changes files
+
+Read-only tasks, such as reviews, end with their findings instead.
 
 1. Explain what was built using the actual code (file and line).
 2. List files created, changed and deleted.

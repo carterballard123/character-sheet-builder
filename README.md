@@ -44,8 +44,11 @@ docs/           Project documentation
 This public repo will only include content from the System Reference Document
 5.2.1 (SRD 5.2.1), which is available under
 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). The app will load game
-content as separate packs chosen by configuration. Any other content is kept
-outside this repo and is not distributed here.
+content as separate packs chosen by configuration.
+
+Additional content packs live in a separate private repo and are not
+distributed. The app will load them from the folder set in `CONTENT_REPO_PATH`.
+Without it, the app will run on the SRD pack alone.
 
 ## Configuration
 

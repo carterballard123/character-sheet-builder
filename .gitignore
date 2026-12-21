@@ -23,10 +23,19 @@ npm-debug.log*
 coverage/
 
 # Test output: reports and scratch files produced by test runs.
+# playwright/.auth holds logged-in sessions (cookies, tokens) saved by
+# Playwright's auth setup, so it must never be committed. The **/ prefix
+# is needed because a pattern with a / in the middle only matches from the
+# repo root (git docs, gitignore "PATTERN FORMAT"); Playwright may live in
+# frontend/.
 playwright-report/
+**/playwright/.auth/
+**/playwright/.cache/
+blob-report/
 test-results/
-tmp/
-.tmp/
+# Leading / = repo root only, so test fixtures named tmp/ stay committable.
+/tmp/
+/.tmp/
 
 # Database dumps and backups: they contain user data.
 backups/
@@ -42,6 +51,11 @@ character-sheet-builder-content/
 *.iml
 .vscode/*
 !.vscode/extensions.json
+# Eclipse JDT project files, also written by the VS Code Java extension.
+.classpath
+.project
+.factorypath
+.settings/
 
 # OS files: created automatically by macOS/Windows file browsers.
 .DS_Store
@@ -49,5 +63,8 @@ Thumbs.db
 desktop.ini
 
 # Logs: runtime output, regenerated and often noisy or sensitive.
+# Log folders are anchored to where the app runs, so data/ and docs/
+# folders named logs/ are not hidden.
 *.log
-logs/
+/logs/
+/backend/logs/
