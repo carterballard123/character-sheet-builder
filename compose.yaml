@@ -1,0 +1,31 @@
+# Local development database. Start it from the repo root: docker compose up -d
+# Compose reads .env from this folder by itself. ":?" makes it stop with the
+# message shown when a variable is missing or blank.
+services:
+  postgres:
+    # Exact version, so every machine runs the same database.
+    # Keep in step with PostgresTestConfiguration in backend/src/test.
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set it in .env (see .env.example)}
+      POSTGRES_USER: ${POSTGRES_USER:?set it in .env (see .env.example)}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env (see .env.example)}
+    ports:
+      # 127.0.0.1 = this computer only. Without it, Docker listens on every
+      # network interface and others on the same network could connect.
+      - "127.0.0.1:${POSTGRES_PORT:?set it in .env (see .env.example)}:5432"
+    volumes:
+      # From version 18 the image's docs mount this folder, not .../data as before.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # $$ = a literal $, so the shell inside the container fills in the values.
+      # -h 127.0.0.1: during first setup Postgres only listens on a local socket,
+      # so checking over TCP avoids reporting "healthy" too early.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  # Named, so the data survives "docker compose down". Add -v to erase it.
+  postgres-data:

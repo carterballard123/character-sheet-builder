@@ -7,7 +7,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class CharacterSheetBuilderApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(CharacterSheetBuilderApplication.class, args);
+		SpringApplication application = new SpringApplication(CharacterSheetBuilderApplication.class);
+		// Added here, not as a bean: @SpringBootTest does not call main, so tests skip this
+		// check and use their own container's settings instead.
+		application.addInitializers(new RequiredDatabaseSettings());
+		application.run(args);
 	}
 
 }
