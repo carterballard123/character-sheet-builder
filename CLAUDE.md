@@ -27,12 +27,13 @@ as much as features.
 
 | Path | What | Status |
 | --- | --- | --- |
-| `backend/` | Spring Boot (Java, Maven), Spring Data JPA, Spring Security, Flyway, PostgreSQL | planned |
+| `backend/` | Spring Boot 4.2 (Java 25, Maven), Spring Data JPA, Flyway | exists |
+| `backend/` | Spring Security | planned |
+| `compose.yaml` | Local PostgreSQL 18 | exists |
 | `frontend/` | React 19, Vite, React Router 7, Tailwind v4 (npm) | planned |
 | `data/srd/` | SRD 5.2.1 content pack (CC-BY-4.0) | planned |
 | `data/schema/` | Content pack schema | planned |
 | `docs/` | Project documentation | exists |
-| Docker Compose | Local PostgreSQL | planned |
 | GitHub Actions | CI | planned |
 | `.env.example` | Environment variable names (no values) | exists |
 
@@ -47,6 +48,9 @@ as much as features.
   variable.
 - **Data:** don't modify or delete seeded or real data in tests; create
   temporary data and clean it up afterwards. Stop only servers you started.
+- **Development database:** never delete or reset it or its Docker volume
+  without asking first, even if it looks empty. That includes
+  `docker compose down -v`. Use a separate temporary database for checks.
 - **Test tools:** the project's own test dependencies (e.g. JUnit,
   Testcontainers, Playwright) belong in `pom.xml` (test scope) or
   `package.json` (devDependencies). Tools used only for a one-off check go in
@@ -62,8 +66,10 @@ Read-only tasks, such as reviews, end with their findings instead.
 
 1. Explain what was built using the actual code (file and line).
 2. List files created, changed and deleted.
-3. Give exact `git add` commands by file name (never `git add .` or `-A`) and
-   a commit message ending in `(#N)` (the issue number), with no
+3. Give the `git add` commands: `git add <folder>` when everything changed in
+   that folder belongs in the commit, otherwise file names. Never `git add .`
+   or `-A`.
+4. Give a commit message ending in `(#N)` (the issue number), with no
    Co-Authored-By trailer.
 
 ## Code style
@@ -72,6 +78,14 @@ Read-only tasks, such as reviews, end with their findings instead.
 - Cite where a pattern comes from (official docs) when it isn't obvious.
 - The owner must be able to explain every line: prefer plain, readable code
   over clever code.
+
+## Backend conventions
+
+- Check the Spring Boot 4 docs first: many examples online are for version 3.
+- Tests that need the whole app use `@IntegrationTest`, so they share one app
+  and one temporary PostgreSQL.
+- Services throw `ApiException` for errors the user should see. Its message is
+  shown to the user, so never put internals in it.
 
 ## Security basics
 
@@ -92,5 +106,17 @@ sufficient contrast, alt text for images.
 
 ## Commands
 
-None yet. Build, test and lint commands will be added here by the backend and
-frontend skeleton issues.
+From the repo root:
+
+- `docker compose up -d --wait`: start the development database (needs `.env`)
+- `docker compose down`: stop it and keep its data
+
+From `backend/`:
+
+- `./mvnw spring-boot:run`: start the app on port 8080 (needs the database)
+- `./mvnw clean verify`: run all tests and write the coverage report to
+  `target/site/jacoco/index.html` (needs Docker, not `.env` or the database)
+- `./mvnw test -Dtest=ErrorResponseTests`: run one test class
+
+Always check the `Tests run:` total, not only `BUILD SUCCESS`: it must not drop
+unless tests were removed on purpose. No lint or frontend commands yet.

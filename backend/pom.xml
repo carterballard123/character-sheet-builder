@@ -108,6 +108,29 @@
 					<failIfNoTests>true</failIfNoTests>
 				</configuration>
 			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<!-- Not managed by Spring Boot, so pinned here. Officially supports Java 25 since 0.8.14. -->
+				<version>0.8.16</version>
+				<executions>
+					<execution>
+						<!-- Before the tests: puts JaCoCo's agent in the "argLine" property, which Surefire
+							uses to start the test JVM. Setting argLine for Surefire here would switch it off. -->
+						<id>prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<!-- After the tests, in the verify phase: writes target/site/jacoco/index.html. -->
+						<id>report</id>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
 
